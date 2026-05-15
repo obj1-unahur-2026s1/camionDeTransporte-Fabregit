@@ -1,9 +1,13 @@
+import camionDeTransporte-Fabregit.camion.*
 import cosas.*
 
-describe "group of test for cosas" {
+describe "pequeñasCositas" {
 
-  test "first test" {
-    assert.that(true)
+  test "cambiar el peso de los residuos y agregarselo al embalaje" {
+    residuosRadioactivos.pesoNuevo(30)
+    embalajeDeSeguridad.cargarCosa(residuosRadioactivos)
+    assert.equals([residuosRadioactivos], embalajeDeSeguridad.cosaAdentro()) 
+    assert.equals(30, residuosRadioactivos.peso())
   }
 
 }

@@ -1,9 +1,24 @@
 import camion.*
+import cosas.*
+
 
 describe "group of test for camion" {
-
-  test "first test" {
-    assert.that(true)
+  test "añadir bumblebee" {
+    bumblebee.transformar()
+    camion.cargarCosa(bumblebee)
+    assert.equals([bumblebee], camion.cosasCargadas())
   }
-
+  test "nuevo peso para la arena" {
+    arenaAGranel.pesoNuevo(150)
+    assert.equals(150, arenaAGranel.peso())
+  }
+  test "poner los misiles a la bateria antiaerea" {
+    bateriaAntiarea.ponerMisiles()
+    assert.equals(300, bateriaAntiarea.peso())
+  }
+  test "ponerle embalaje al paquete d ladrillos" {
+    paqueteDeLadrillos.agregarLadrillos(80)
+    embalajeDeSeguridad.cargarCosa(paqueteDeLadrillos) 
+    assert.equals(160, embalajeDeSeguridad.peso()) 
+  }
 }
